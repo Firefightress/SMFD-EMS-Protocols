@@ -327,4 +327,1352 @@
           <button onclick="filterByCategory('Pediatric')" class="p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-purple-500/60 text-left shadow-sm active:scale-[0.98] transition flex flex-col justify-between min-h-[104px]">
             <div class="w-9 h-9 rounded-xl bg-purple-500/15 text-purple-600 dark:text-purple-400 flex items-center justify-center mb-2">
               <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M15.182 15.182a4.5 4.5 0 01-6.364 0M21 12a9 9 0 11-18 0 9 9 0 0118 0zM9.75 9.7
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.182 15.182a4.5 4.5 0 01-6.364 0M21 12a9 9 0 11-18 0 9 9 0 0118 0zM9.75 9.75c0 .414-.168.75-.375.75S9 10.164 9 9.75 9.168 9 9.375 9s.375.336.375.75zm-.375 0h.008v.015h-.008V9.75zm5.625 0c0 .414-.168.75-.375.75s-.375-.336-.375-.75.168-.75.375-.75.375.336.375.75zm-.375 0h.008v.015h-.008V9.75z" />
+              </svg>
+            </div>
+            <div>
+              <div class="font-extrabold text-sm sm:text-base leading-tight">Pediatrics</div>
+              <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Stridor, Fever, Shock</div>
+            </div>
+          </button>
+
+          <!-- Tile 8: Assessment & Hand-Off -->
+          <button onclick="filterByCategory('Assessment')" class="p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-emerald-500/60 text-left shadow-sm active:scale-[0.98] transition flex flex-col justify-between min-h-[104px]">
+            <div class="w-9 h-9 rounded-xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mb-2">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 002.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 00-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 00.75-.75 2.25 2.25 0 00-.1-.664m-5.8 0A2.251 2.251 0 0113.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m0 0H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V9.375c0-.621-.504-1.125-1.125-1.125H8.25z" />
+              </svg>
+            </div>
+            <div>
+              <div class="font-extrabold text-sm sm:text-base leading-tight">Assessment &amp; BI</div>
+              <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">DOTS, SAMPLE, Hand-Off</div>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <!-- Category Filter Pills & Active Protocol List Header -->
+      <div class="pt-1">
+        <div class="flex items-center justify-between gap-2 mb-2.5 flex-wrap">
+          <div class="flex items-center gap-1.5 overflow-x-auto pb-1" id="categoryFilterPills">
+            <!-- Populated by JS -->
+          </div>
+          <span id="protocolCountLabel" class="text-xs font-bold text-slate-500 dark:text-slate-400"></span>
+        </div>
+
+        <!-- Protocols Accordion / Card List -->
+        <div id="protocolListContainer" class="space-y-3">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- VIEW 2: MEDICATION LOOKUP & PEDIATRIC WEIGHT CALCULATOR   -->
+    <!-- ========================================================= -->
+    <section id="view-meds" class="hidden space-y-5">
+      <!-- Interactive Pediatric Weight / Broselow-Style Selector Card -->
+      <div class="p-4 sm:p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+          <div>
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-red-600 text-white mb-1">
+              PEDIATRIC &amp; ADULT DOSING CALCULATOR
+            </span>
+            <h2 class="text-lg sm:text-xl font-black tracking-tight">Select Patient Weight / Age</h2>
+          </div>
+          <div id="broselowBadge" class="px-3.5 py-2 rounded-xl font-black text-sm border shadow-sm text-center">
+            <!-- Dynamic Broselow / Weight Banner -->
+          </div>
+        </div>
+
+        <!-- Weight Slider -->
+        <div class="my-4">
+          <div class="flex justify-between text-xs font-bold text-slate-500 dark:text-slate-400 mb-1.5">
+            <span>Newborn (3 kg)</span>
+            <span id="weightDisplayText" class="text-base sm:text-lg font-black text-slate-900 dark:text-white">20 kg (44 lbs) — ~5-6 yrs</span>
+            <span>Adult (80+ kg)</span>
+          </div>
+          <input
+            type="range"
+            id="weightSlider"
+            min="3"
+            max="80"
+            value="20"
+            oninput="updateWeight(this.value)"
+            class="w-full"
+          />
+        </div>
+
+        <!-- Preset Quick-Tap Pills -->
+        <div class="grid grid-cols-4 sm:grid-cols-8 gap-1.5">
+          <button onclick="setPresetWeight(4)" class="weight-preset py-2 px-1.5 rounded-xl text-xs font-bold border border-slate-300 dark:border-slate-700 hover:border-red-500 transition">4 kg<br><span class="text-[10px] opacity-75">Infant</span></button>
+          <button onclick="setPresetWeight(8)" class="weight-preset py-2 px-1.5 rounded-xl text-xs font-bold border border-slate-300 dark:border-slate-700 hover:border-red-500 transition">8 kg<br><span class="text-[10px] opacity-75">6-9 mo</span></button>
+          <button onclick="setPresetWeight(12)" class="weight-preset py-2 px-1.5 rounded-xl text-xs font-bold border border-slate-300 dark:border-slate-700 hover:border-red-500 transition">12 kg<br><span class="text-[10px] opacity-75">2 yr</span></button>
+          <button onclick="setPresetWeight(16)" class="weight-preset py-2 px-1.5 rounded-xl text-xs font-bold border border-slate-300 dark:border-slate-700 hover:border-red-500 transition">16 kg<br><span class="text-[10px] opacity-75">4 yr</span></button>
+          <button onclick="setPresetWeight(20)" class="weight-preset py-2 px-1.5 rounded-xl text-xs font-bold border border-slate-300 dark:border-slate-700 hover:border-red-500 transition">20 kg<br><span class="text-[10px] opacity-75">5-6 yr</span></button>
+          <button onclick="setPresetWeight(26)" class="weight-preset py-2 px-1.5 rounded-xl text-xs font-bold border border-slate-300 dark:border-slate-700 hover:border-red-500 transition">26 kg<br><span class="text-[10px] opacity-75">8 yr</span></button>
+          <button onclick="setPresetWeight(35)" class="weight-preset py-2 px-1.5 rounded-xl text-xs font-bold border border-slate-300 dark:border-slate-700 hover:border-red-500 transition">35 kg<br><span class="text-[10px] opacity-75">10-11 yr</span></button>
+          <button onclick="setPresetWeight(80)" class="weight-preset py-2 px-1.5 rounded-xl text-xs font-bold border border-slate-300 dark:border-slate-700 hover:border-red-500 transition">Adult<br><span class="text-[10px] opacity-75">&ge;40 kg</span></button>
+        </div>
+      </div>
+
+      <!-- EPINEPHRINE SPOTLIGHT CARD (EMR vs EMT-B vs AEMT) -->
+      <div class="p-4 sm:p-5 rounded-2xl bg-gradient-to-br from-red-950/90 to-slate-900 text-white border-2 border-red-500/60 shadow-lg">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-1 rounded-lg bg-red-600 text-white text-xs font-black uppercase tracking-wider">HIGH-ALERT DRUG</span>
+            <h3 class="text-lg sm:text-xl font-black">EPINEPHRINE — Scope &amp; Calculated Dose</h3>
+          </div>
+          <span id="epiPatientTag" class="px-3 py-1 rounded-full bg-white/15 text-xs font-extrabold"></span>
+        </div>
+
+        <div id="epiScopeBreakdown" class="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <!-- Populated dynamically with exact weight-based math and EMR / EMT-B / AEMT scope badges -->
+        </div>
+      </div>
+
+      <!-- ALL PROTOCOL MEDICATIONS LIST -->
+      <div>
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-base sm:text-lg font-black">All Protocol Medications (Filtered by Selected Cert Level)</h3>
+          <span class="text-xs text-slate-500 dark:text-slate-400">HCEMS + TN EMS Guidelines</span>
+        </div>
+        <div id="medicationsListContainer" class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- VIEW 3: SCOPE OF PRACTICE MATRIX (EMR vs EMT-B vs AEMT)   -->
+    <!-- ========================================================= -->
+    <section id="view-scope" class="hidden space-y-4">
+      <div class="p-4 sm:p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+          <div>
+            <h2 class="text-lg sm:text-xl font-black">Scope of Practice Matrix: EMR vs. EMT-B vs. AEMT</h2>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+              Based on Hamilton County EMS First Responder Protocols &amp; Tennessee EMS Scope of Practice.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-1.5 text-[11px] font-extrabold">
+            <span class="px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30">IN SCOPE</span>
+            <span class="px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-700 dark:text-amber-400 border border-amber-500/30">ASSIST / MED CONTROL</span>
+            <span class="px-2.5 py-1 rounded-lg bg-rose-500/15 text-rose-700 dark:text-rose-400 border border-rose-500/30">OUT OF SCOPE</span>
+          </div>
+        </div>
+
+        <!-- Scope Domain Filter -->
+        <div class="flex gap-1.5 overflow-x-auto pb-2 mb-3" id="scopeDomainPills">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Responsive Comparison Cards / Table -->
+        <div id="scopeMatrixContainer" class="space-y-3">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- VIEW 4: FIELD POCKET NUMBERS & CRITICAL RULES             -->
+    <!-- ========================================================= -->
+    <section id="view-reference" class="hidden space-y-4">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+        <!-- Pulse-to-BP Estimation (HCEMS p. 5 & p. 28) -->
+        <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div class="flex items-center justify-between mb-2">
+            <h3 class="font-black text-base text-red-600 dark:text-red-400">Pulse-to-Systolic BP Estimates</h3>
+            <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-800">HCEMS p. 5, 28</span>
+          </div>
+          <div class="space-y-2 text-sm">
+            <div class="flex justify-between items-center p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/80">
+              <span class="font-bold">Palpable Radial Pulse</span>
+              <span class="font-black text-emerald-600 dark:text-emerald-400">&ge; 80 mmHg Systolic</span>
+            </div>
+            <div class="flex justify-between items-center p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/80">
+              <span class="font-bold">Palpable Femoral Pulse</span>
+              <span class="font-black text-amber-600 dark:text-amber-400">&ge; 70 mmHg Systolic</span>
+            </div>
+            <div class="flex justify-between items-center p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/80">
+              <span class="font-bold">Palpable Carotid Pulse</span>
+              <span class="font-black text-red-600 dark:text-red-400">&ge; 60 mmHg Systolic</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Vital Sign Reassessment Intervals (HCEMS p. 7 & p. 12) -->
+        <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div class="flex items-center justify-between mb-2">
+            <h3 class="font-black text-base text-blue-600 dark:text-blue-400">Vital Signs &amp; Assessment Timers</h3>
+            <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-800">HCEMS p. 4, 7, 12</span>
+          </div>
+          <div class="space-y-2 text-sm">
+            <div class="flex justify-between items-center p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/80">
+              <span class="font-bold">Initial Assessment Target</span>
+              <span class="font-black text-blue-600 dark:text-blue-400">&le; 1 Minute</span>
+            </div>
+            <div class="flex justify-between items-center p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/80">
+              <span class="font-bold">Unstable / Post-ROSC Vitals</span>
+              <span class="font-black text-red-600 dark:text-red-400">Every 3 – 5 Minutes</span>
+            </div>
+            <div class="flex justify-between items-center p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/80">
+              <span class="font-bold">Stable Patient Vitals</span>
+              <span class="font-black text-emerald-600 dark:text-emerald-400">Every 10 – 15 Minutes</span>
+            </div>
+            <div class="flex justify-between items-center p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/80">
+              <span class="font-bold">Hypothermia Pulseless Check</span>
+              <span class="font-black text-cyan-600 dark:text-cyan-400">1 Full Minute (60 sec)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Combitube / Dual-Lumen Inclusion Criteria (HCEMS p. 5) -->
+        <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div class="flex items-center justify-between mb-2">
+            <h3 class="font-black text-base text-purple-600 dark:text-purple-400">Combitube / Dual-Lumen Criteria</h3>
+            <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-800">HCEMS p. 4–5</span>
+          </div>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mb-2">ALL 5 conditions must be met for EMR / EMT-B / AEMT insertion:</p>
+          <ul class="space-y-1.5 text-sm font-medium">
+            <li class="flex items-center gap-2"><span class="text-emerald-500 font-black">&#10003;</span> Patient is apneic (absent breathing)</li>
+            <li class="flex items-center gap-2"><span class="text-emerald-500 font-black">&#10003;</span> Absent gag reflex</li>
+            <li class="flex items-center gap-2"><span class="text-emerald-500 font-black">&#10003;</span> Patient is greater than 4 feet tall</li>
+            <li class="flex items-center gap-2"><span class="text-emerald-500 font-black">&#10003;</span> NO ingestion of caustic substances</li>
+            <li class="flex items-center gap-2"><span class="text-emerald-500 font-black">&#10003;</span> NO known esophageal disease</li>
+          </ul>
+        </div>
+
+        <!-- Load & Go Criteria (HCEMS p. 29) -->
+        <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div class="flex items-center justify-between mb-2">
+            <h3 class="font-black text-base text-amber-600 dark:text-amber-400">Trauma "Load &amp; Go" Criteria</h3>
+            <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-800">HCEMS p. 29</span>
+          </div>
+          <ul class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs sm:text-sm font-semibold">
+            <li class="p-2 rounded-lg bg-red-500/10 text-red-700 dark:text-red-300">Complete airway obstruction</li>
+            <li class="p-2 rounded-lg bg-red-500/10 text-red-700 dark:text-red-300">Trauma CPR / Arrest</li>
+            <li class="p-2 rounded-lg bg-red-500/10 text-red-700 dark:text-red-300">Respiratory compromise w/ hypoxia</li>
+            <li class="p-2 rounded-lg bg-red-500/10 text-red-700 dark:text-red-300">Trauma pneumothorax</li>
+            <li class="p-2 rounded-lg bg-red-500/10 text-red-700 dark:text-red-300">Cardiac tamponade</li>
+            <li class="p-2 rounded-lg bg-red-500/10 text-red-700 dark:text-red-300">Shock / Hypoperfusion</li>
+            <li class="p-2 rounded-lg bg-red-500/10 text-red-700 dark:text-red-300">Diminished Level of Consciousness</li>
+            <li class="p-2 rounded-lg bg-red-500/10 text-red-700 dark:text-red-300">Head trauma w/ affected pupils</li>
+          </ul>
+        </div>
+
+        <!-- Critical "DO NOT" Safety Rules -->
+        <div class="md:col-span-2 p-4 rounded-2xl bg-red-600/10 border-2 border-red-500/40">
+          <h3 class="font-black text-base text-red-600 dark:text-red-400 uppercase tracking-wide mb-2.5">
+            Critical Field "DO NOT" Safety Rules (HCEMS Protocols)
+          </h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 text-xs sm:text-sm font-semibold">
+            <div class="p-3 rounded-xl bg-white dark:bg-slate-900 border border-red-500/30">
+              <span class="font-black text-red-600 dark:text-red-400 block">PEDIATRIC EPIGLOTTITIS / STRIDOR:</span>
+              DO NOT stimulate airway! Avoid suctioning, finger sweeps, or pharynx visualization.
+            </div>
+            <div class="p-3 rounded-xl bg-white dark:bg-slate-900 border border-red-500/30">
+              <span class="font-black text-red-600 dark:text-red-400 block">STROKE / CVA / ALTERED AIRWAY:</span>
+              DO NOT give anything by mouth (NPO). Verify intact airway before oral glucose.
+            </div>
+            <div class="p-3 rounded-xl bg-white dark:bg-slate-900 border border-red-500/30">
+              <span class="font-black text-red-600 dark:text-red-400 block">POISONOUS SNAKE BITE:</span>
+              DO NOT apply ice! Remove rings/jewelry and immobilize in neutral position.
+            </div>
+            <div class="p-3 rounded-xl bg-white dark:bg-slate-900 border border-red-500/30">
+              <span class="font-black text-red-600 dark:text-red-400 block">HYPOTHERMIA:</span>
+              DO NOT rough-handle (triggers V-Fib) and DO NOT warm extremities (warm head/neck/chest/groin only if transport &gt;15 min).
+            </div>
+            <div class="p-3 rounded-xl bg-white dark:bg-slate-900 border border-red-500/30">
+              <span class="font-black text-red-600 dark:text-red-400 block">HYPERTHERMIA / FEBRILE SEIZURE:</span>
+              DO NOT cool patient to the point of shivering.
+            </div>
+            <div class="p-3 rounded-xl bg-white dark:bg-slate-900 border border-red-500/30">
+              <span class="font-black text-red-600 dark:text-red-400 block">POST-AED DEFIBRILLATION:</span>
+              DO NOT check pulse or respirations immediately after shock—resume 2 min (5 cycles 30:2) CPR immediately.
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- JAVASCRIPT DATA & APPLICATION LOGIC -->
+  <script>
+    // =========================================================================
+    // 1. STATE MANAGEMENT
+    // =========================================================================
+    let currentCertLevel = 'ALL'; // 'ALL' | 'EMR' | 'EMTB' | 'AEMT'
+    let currentView = 'dashboard'; // 'dashboard' | 'meds' | 'scope' | 'reference'
+    let currentCategory = 'ALL';
+    let currentScopeDomain = 'ALL';
+    let currentSearchQuery = '';
+    let selectedWeightKg = 20;
+    let expandedProtocolIds = new Set(['cardiac-arrest', 'peds-stridor']);
+
+    // =========================================================================
+    // 2. CLINICAL PROTOCOL DATABASE (HCEMS FIRST RESPONDER + TN EMS GUIDELINES)
+    // =========================================================================
+    const PROTOCOLS = [
+      {
+        id: 'assessment-initial',
+        category: 'Assessment',
+        pageRef: 'HCEMS pp. 4–8',
+        title: 'Patient Assessment, Packaging & Hand-Off Report',
+        summary: '1-minute Initial Assessment, AVPU, DOTS physical exam, SAMPLE history, and EMS hand-off structure.',
+        keywords: 'initial assessment avpu dots sample hand off spinal packaging combitube vitals radial femoral carotid',
+        criticalWarning: 'Complete Initial Assessment in ~1 minute. Reassess vitals every 3–5 min (unstable) or 10–15 min (stable).',
+        steps: [
+          {
+            text: 'Initial Assessment (~1 min): General Impression, Responsiveness (AVPU), Airway (jaw thrust/chin lift; no hyperextension), Breathing (BVM if inadequate), Circulation (Radial ≥80, Femoral ≥70, Carotid ≥60 mmHg; direct pressure on bleeds), EMS Update.',
+            levels: { EMR: 'IN_SCOPE', EMTB: 'IN_SCOPE', AEMT: 'IN_SCOPE' }
+          },
+          {
+            text: 'Dual-Lumen Airway (Combitube / Supraglottic): Only if apneic, absent gag reflex, >4 ft tall, no caustic ingestion, and no esophageal disease.',
+            levels: { EMR: 'IN_SCOPE', EMTB: 'IN_SCOPE', AEMT: 'IN_SCOPE' },
+            note: 'Requires agency training & HCEMS Medical Director approval.'
+          },
+          {
+            text: 'Physical Exam (DOTS: Deformities, Open injuries, Tenderness, Swelling) across Head, Neck/C-Spine, Chest, Abdomen, Back (log roll), Pelvis, Extremities (PMS), and Full Vitals + SAMPLE History.',
+            levels: { EMR: 'IN_SCOPE', EMTB: 'IN_SCOPE', AEMT: 'IN_SCOPE' }
+          },
+          {
+            text: 'Complete Spinal Packaging: Rigid C-collar, long spine board with ≥3 straps (chest, abdomen/pelvis, lower extremities), and lateral head stabilization (CID/rolled towels). Prioritize airway if packaging compromises airway.',
+            levels: { EMR: 'IN_SCOPE', EMTB: 'IN_SCOPE', AEMT: 'IN_SCOPE' }
+          },
+          {
+            text: 'EMS Hand-Off Report: Age/Sex, Chief Complaint, LOC, Airway/Breathing/Circulation status, Physical Exam findings, SAMPLE history, and Treatments performed.',
+            levels: { EMR: 'IN_SCOPE', EMTB: 'IN_SCOPE', AEMT: 'IN_SCOPE' }
+          }
+        ]
+      },
+      {
+        id: 'cardiac-chest-pain',
+        category: 'Cardiac',
+        pageRef: 'HCEMS p. 10 / TN EMS',
+        title: 'Symptomatic Chest Pain / Suspected MI',
+        summary: 'Oxygenation, semi-Fowler positioning, Aspirin/Nitroglycerin scope rules, and ALS support.',
+        keywords: 'chest pain myocardial infarction mi heart attack aspirin nitroglycerin nitro oxygen semi fowlers 12 lead iv',
+        criticalWarning: 'Do NOT give Nitroglycerin if Systolic BP <100 mmHg or patient took ED medications (PDE-5 inhibitors) within 24–48 hrs.',
+        steps: [
+          {
+            text: 'Perform Initial Assessment and place patient in position of comfort (preferably semi-Fowler’s position).',
+            levels: { EMR: 'IN_SCOPE', EMTB: 'IN_SCOPE', AEMT: 'IN_SCOPE' }
+          },
+          {
+            text: 'Oxygen 2–6 LPM via nasal cannula (titrate to SpO2 ≥94%); administer 100% O2 if severe respiratory distress or hypoxia.',
+            levels: { EMR: 'IN_SCOPE', EMTB: 'IN_SCOPE', AEMT: 'IN_SCOPE' }
+          },
+          {
+            text: 'Administer Aspirin 324 mg (four 81 mg chewable baby aspirin) PO if no allergy or active GI bleed (per TN EMS / Medical Control).',
+            levels: { EMR: 'ASSIST', EMTB: 'IN_SCOPE', AEMT: 'IN_SCOPE' },
+            note: 'EMR: Assist with patient’s prescribed meds only if authorized. EMT-B/AEMT: Standing order per TN guidelines.'
+          },
+          {
+            text: 'Nitroglycerin 0.4 mg SL q5 min (up to 3 doses) if SBP ≥100 mmHg. EMT-B: Assist with patient’s own prescribed Nitro only (with Medical Control). AEMT: Standing order / agency stock Nitro.',
+            levels: { EMR: 'OUT_OF_SCOPE', EMTB: 'ASSIST', AEMT: 'IN_SCOPE' }
+          },
+          {
+            text: 'Acquire/transmit 12-Lead ECG (if equipped/trained) and establish Peripheral IV access (Normal Saline lock/TKO).',
+            levels: { EMR: 'OUT_OF_SCOPE', EMTB: 'ASSIST', AEMT: 'IN_SCOPE' },
+            note: 'HCEMS p. 10: EMR/EMT assist arriving ALS crew with cardiac monitor & IV setup; AEMT establishes IV.'
+          }
+        ]
+      },
+      {
+        id: 'cardiac-arrest',
+        category: 'Cardiac',
+        pageRef: 'HCEMS pp. 11–12 / TN EMS',
+        title: 'Cardiopulmonary Arrest (Non-Traumatic) & AED',
+        summary: '30:2 high-quality compressions (~100–120/min), AED shock sequence, airway adjuncts, and arrest meds.',
+        keywords: 'cardiac arrest cpr aed defibrillator shock 30:2 combitube epinephrine 1:10000 iv io rosc',
+        criticalWarning: 'Immediately resume CPR for 2 minutes (5 cycles of 30:2) after AED shock. DO NOT pause for a pulse or breathing check right after shocking!',
+        steps: [
+          {
+            text: 'Begin immediate external chest compressions at 30:2 ratio (~100–120/min) until AED is attached (if alone, attach AED immediately).',
+            levels: { EMR: 'IN_SCOPE', EMTB: 'IN_SCOPE', AEMT: 'IN_SCOPE' }
+          },
+          {
+            text: 'Clear patient, press ANALYZE, re-clear, and deliver SHOCK if advised. Immediately resume 2 minutes of CPR before re-analyzing.',
+            levels: { EMR: 'IN_SCOPE', EMTB: 'IN_SCOPE', AEMT: 'IN_SCOPE' }
+          },
+          {
+            text: 'Open airway, clear obstruction, ventilate with 100% O2 via pocket mask or BVM, and insert OPA/NPA or Combitube/Supraglottic airway (if criteria met).',
+            levels: { EMR: 'IN_SCOPE', EMTB: 'IN_SCOPE', AEMT: 'IN_SCOPE' }
+          },
+          {
+            text: 'Establish IV/IO access and administer Epinephrine 1:10,000 (0.1 mg/mL) 1 mg IV/IO every 3–5 minutes per TN AEMT Cardiac Arrest protocol.',
+            levels: { EMR: 'OUT_OF_SCOPE', EMTB: 'OUT_OF_SCOPE', AEMT: 'IN_SCOPE' }
+          },
+          {
+            text: 'If ROSC achieved (pulse & adequate breathing): Place in recovery position, maintain 100% O2, and check vitals every 3–5 minutes.',
+            levels: { EMR: 'IN_SCOPE', EMTB: 'IN_SCOPE', AEMT: 'IN_SCOPE' }
+          }
+        ]
+      },
+      {
+        id: 'medical-cva',
+        category: 'Medical',
+        pageRef: 'HCEMS p. 17',
+        title: 'Cerebrovascular Accident (Brain Attack / Stroke / TIA)',
+        summary: 'MEND exam, 2–4 LPM O2, head elevation, suction readiness, and strict NPO.',
+        keywords: 'stroke cva brain attack tia mend exam facial droop speech drift npo suction',
+        criticalWarning: 'DO NOT give anything by mouth (NPO)! Have suction immediately available.',
+        steps: [
+          {
+            text: 'Perform Initial Assessment and administer Oxygen 2–4 LPM via nasal cannula (titrate appropriately).',
+            levels: { EMR: 'IN_SCOPE', EMTB: 'IN_SCOPE', AEMT: 'IN_SCOPE' }
+          },
+          {
+            text: 'Perform MEND Stroke Exam (Mental status, Cranial nerves/facial droop/visual fields, Limb drift/coordination) and establish Last Known Well time.',
+            levels: { EMR: 'IN_SCOPE', EMTB: 'IN_SCOPE', AEMT: 'IN_SCOPE' }
+          },
+          {
+            text: 'Keep head elevated (if trauma/C-spine not contraindicated), maintain body heat, and keep suction ready.',
+            levels: { EMR: 'IN_SCOPE', EMTB: 'IN_SCOPE', AEMT: 'IN_SCOPE' }
+          },
+          {
+            text: 'Check Blood Glucose (fingerstick glucometry) to rule out hypoglycemia mimicking stroke. Establish IV access (AEMT).',
+            levels: { EMR: 'OUT_OF_SCOPE', EMTB: 'IN_SCOPE', AEMT: 'IN_SCOPE' },
+            note: 'EMT-B/AEMT glucometry per TN EMS scope & HCEMS Medical Director approval.'
+          }
+        ]
+      },
+      {
+        id: 'medical-glucose',
+        category: 'Medical',
+        pageRef: 'HCEMS p. 15 / TN EMS',
+        title: 'Hyperglycemia / Hypoglycemia (Diabetic Emergency)',
+        summary: 'Oral glucose rules for conscious/semi-conscious patients vs. IV Dextrose / IM Glucagon for unconscious.',
+        keywords: 'hypoglycemia hyperglycemia diabetic blood sugar instant glucose oral d10 d50 dextrose glucagon',
+        criticalWarning: 'NEVER give oral glucose to an unconscious patient, a patient lacking complete airway control, or any patient with stroke-like symptoms!',
+        steps: [
+          {
+            text: 'Perform Initial Assessment, maintain open airway, and administer O2 appropriate to patient condition.',
+            levels: { EMR: 'IN_SCOPE', EMTB: 'IN_SCOPE', AEMT: 'IN_SCOPE' }
+          },
+          {
+            text: 'Conscious patient with intact airway: Administer sugar-concentrated food/drink or Oral Glucose (15–24 g). Semi-conscious with intact gag: Instant Glucose along buccal mucosa.',
+            levels: { EMR: 'IN_SCOPE', EMTB: 'IN_SCOPE', AEMT: 'IN_SCOPE' }
+          },
+          {
+            text: 'Unconscious / Unable to swallow: Support airway & O2. AEMT: Administer Dextrose 10% (D10W) 100–250 mL IV (or D50W 12.5–25 g IV) OR Glucagon 1 mg IM if no IV access.',
+            levels: { EMR: 'OUT_OF_SCOPE', EMTB: 'OUT_OF_SCOPE', AEMT: 'IN_SCOPE' }
+          }
+        ]
+      },
+      {
+        id: 'medical-respiratory',
+        category: 'Medical',
+        pageRef: 'HCEMS pp. 14, 20 / TN EMS',
+        title: 'Respiratory Distress (Asthma / COPD / Pulmonary Edema)',
+        summary: 'High-Fowler positioning, targeted O2, Albuterol/DuoNeb bronchodilators, and CPAP.',
+        keywords: 'respiratory distress asthma copd pulmonary edema wheezing albuterol duoneb ipratropium cpap high fowlers',
+        criticalWarning: 'Monitor closely for respiratory fatigue/apnea; prepare BVM and suction if mental status declines.',
+        steps: [
+          {
+            text: 'Place patient in High-Fowler’s position (upright), keep calm, and administer O2 appropriate to condition.',
+            levels: { EMR: 'IN_SCOPE', EMTB: 'IN_SCOPE', AEMT: 'IN_SCOPE' }
+          },
+          {
+            text: 'Albuterol 2.5 mg via nebulizer (or assist with patient’s prescribed MDI inhaler). AEMT may also administer DuoNeb (Albuterol 2.5 mg / Ipratropium 0.5 mg).',
+            levels: { EMR: 'ASSIST', EMTB: 'IN_SCOPE', AEMT: 'IN_SCOPE' },
+            note: 'EMR: Assist patient’s own inhaler if authorized. EMT-B: Nebulized Albuterol per TN EMS protocol.'
+          },
+          {
+            text: 'Apply CPAP (Continuous Positive Airway Pressure) for severe respiratory distress / acute pulmonary edema (if SBP >90–100 mmHg and alert).',
+            levels: { EMR: 'OUT_OF_SCOPE', EMTB: 'ASSIST', AEMT: 'IN_SCOPE' },
+            note: 'EMT-B may apply CPAP only with specific HCEMS Medical Director endorsement; standard AEMT skill in TN.'
+          }
+        ]
+      },
+      {
+        id: 'medical-seizures-unconscious',
+        category: 'Medical',
+        pageRef: 'HCEMS pp. 16, 18–19',
+        title: 'Seizures, Unconscious/Unresponsive & Hypertensive Crisis',
+        summary: 'Airway protection, seizure timing, C-spine consideration, and screening for reversible causes.',
+        keywords: 'seizure convulsions unconscious unresponsive hypertensive crisis blood pressure narcan naloxone overdose',
+        criticalWarning: 'DO NOT insert anything into a seizing patient’s mouth! Protect head from injury and time the seizure.',
+        steps: [
+          {
+            text: 'Seizures: Protect patient from injury, maintain airway/O2, DO NOT place anything in mouth, and document seizure duration & characteristics.',
+            levels: { EMR: 'IN_SCOPE', EMTB: 'IN_SCOPE', AEMT: 'IN_SCOPE' }
+          },
+          {
+            text: 'Unconscious/Unresponsive: Maintain C-spine if trauma suspected, keep suction ready, package per protocol, and check for head trauma, hypothermia, hemiparesis, and fever.',
+            levels: { EMR: 'IN_SCOPE', EMTB: 'IN_SCOPE', AEMT: 'IN_SCOPE' }
+          },
+          {
+            text: 'Hypertensive Crisis: Maintain open airway, O2 as needed, elevate head (if no trauma), and obtain serial vitals & history.',
+            levels: { EMR: 'IN_SCOPE', EMTB: 'IN_SCOPE', AEMT: 'IN_SCOPE' }
+          },
+          {
+            text: 'Suspected Opioid Overdose w/ Respiratory Depression: Administer Naloxone (Narcan) 2–4 mg Intranasal (EMR/EMT-B/AEMT per TN Naloxone standing orders) or 0.4–2 mg IV/IM (AEMT).',
+            levels: { EMR: 'IN_SCOPE', EMTB: 'IN_SCOPE', AEMT: 'IN_SCOPE' },
+            note: 'TN First Responder Naloxone Act authorizes trained EMR/EMT-B IN administration.'
+          }
+        ]
+      },
+      {
+        id: 'trauma-assessment-loadgo',
+        category: 'Trauma',
+        pageRef: 'HCEMS pp. 28–30, 32',
+        title: 'Trauma Assessment, Hemorrhage Control, Shock & Trauma Arrest',
+        summary: 'Direct pressure, tourniquets, Trendelenburg/shock management, Load & Go triggers, and Trauma Arrest.',
+        keywords: 'trauma shock load and go tourniquet bleeding hemorrhage trendelenburg trauma arrest combitube splinting',
+        criticalWarning: 'Load & Go triggers (airway obstruction, trauma CPR, hypoxia, pneumothorax, tamponade, shock, diminished LOC, head trauma w/ pupil changes) require immediate ambulance loading & transport!',
+        steps: [
+          {
+            text: 'Control life-threatening hemorrhage immediately via Direct Pressure; apply commercial Tourniquet for uncontrolled extremity hemorrhage.',
+            levels: { EMR: 'IN_SCOPE', EMTB: 'IN_SCOPE', AEMT: 'IN_SCOPE' }
+          },
+          {
+            text: 'Treat for Shock: 100% O2, cover with blanket to prevent heat loss, and elevate foot of backboard (Trendelenburg) if immobilized.',
+            levels: { EMR: 'IN_SCOPE', EMTB: 'IN_SCOPE', AEMT: 'IN_SCOPE' }
+          },
+          {
+            text: 'Trauma Arrest: Begin CPR, secure airway with Combitube while maintaining manual C-spine control, ventilate with 100% O2 via BVM, and expedite transport.',
+            levels: { EMR: 'IN_SCOPE', EMTB: 'IN_SCOPE', AEMT: 'IN_SCOPE' }
+          },
+          {
+            text: 'Establish two large-bore IVs or IO access en-route and administer isotonic Normal Saline bolus (20 mL/kg, titrate to SBP ~80–90 mmHg in penetrating trauma).',
+            levels: { EMR: 'OUT_OF_SCOPE', EMTB: 'OUT_OF_SCOPE', AEMT: 'IN_SCOPE' }
+          }
+        ]
+      },
+      {
+        id: 'trauma-burns',
+        category: 'Trauma',
+        pageRef: 'HCEMS p. 31 & p. 41',
+        title: 'Thermal Burns (Adult & Pediatric)',
+        summary: 'Airway/inhalation screening, 100% O2, early jewelry/clothing removal, and dry sterile burn sheets.',
+        keywords: 'burns thermal inhalation airway nares jewelry rings dry sterile dressing burn sheet',
+        criticalWarning: 'Inspect nares, oropharyngeal mucosa, and face for soot/singed hairs indicating inhalation injury. Remove ALL rings and jewelry immediately before swelling starts!',
+        steps: [
+          {
+            text: 'Perform Initial Assessment and inspect nares, mouth, and face for airway burn / inhalation signs.',
+            levels: { EMR: 'IN_SCOPE', EMTB: 'IN_SCOPE', AEMT: 'IN_SCOPE' }
+          },
+          {
+            text: 'Administer 100% Oxygen via best route and prepare airway equipment.',
+            levels: { EMR: 'IN_SCOPE', EMTB: 'IN_SCOPE', AEMT: 'IN_SCOPE' }
+          },
+          {
+            text: 'Remove all rings and jewelry (even from unaffected limbs in pediatrics) and remove non-adherent clothing.',
+            levels: { EMR: 'IN_SCOPE', EMTB: 'IN_SCOPE', AEMT: 'IN_SCOPE' }
+          },
+          {
+            text: 'Cover burned areas with dry sterile dressings or dry sterile burn sheets; keep patient warm.',
+            levels: { EMR: 'IN_SCOPE', EMTB: 'IN_SCOPE', AEMT: 'IN_SCOPE' }
+          }
+        ]
+      },
+      {
+        id: 'env-hypo-hyper',
+        category: 'Environmental',
+        pageRef: 'HCEMS pp. 23–24, 35–36',
+        title: 'Hypothermia & Hyperthermia (Adult & Pediatric)',
+        summary: 'Gentle handling & 60-sec pulse check in cold; core-only warming; cooling without shivering in heat.',
+        keywords: 'hypothermia cold ventricular fibrillation pulse check 1 minute hyperthermia heat stroke ice packs shivering',
+        criticalWarning: 'HYPOTHERMIA: Handle gently (jolts trigger V-Fib!) & check pulse for 1 FULL MINUTE. HYPERTHERMIA: Cool patient, but DO NOT cause shivering!',
+        steps: [
+          {
+            text: 'Hypothermia: Handle gently, remove wet clothing, cover with dry blankets, and give 100% O2. Check pulse for 1 full minute before starting CPR.',
+            levels: { EMR: 'IN_SCOPE', EMTB: 'IN_SCOPE', AEMT: 'IN_SCOPE' }
+          },
+          {
+            text: 'Hypothermia (>15 min transport): Apply warm packs to head, neck, chest, and groin ONLY. DO NOT warm extremities.',
+            levels: { EMR: 'IN_SCOPE', EMTB: 'IN_SCOPE', AEMT: 'IN_SCOPE' }
+          },
+          {
+            text: 'Hyperthermia: Move out of heat, give 100% O2, remove clothing, cover with sheet/wet linen, and cool with ice packs (groin/axilla/neck) & airflow—stop before shivering.',
+            levels: { EMR: 'IN_SCOPE', EMTB: 'IN_SCOPE', AEMT: 'IN_SCOPE' }
+          }
+        ]
+      },
+      {
+        id: 'env-snake-drowning',
+        category: 'Environmental',
+        pageRef: 'HCEMS pp. 22, 25–26',
+        title: 'Poisonous Snake Bite, Near Drowning & Drug Ingestion',
+        summary: 'Neutral immobilization (no ice) for snakebites; C-spine water extrication; BSI for toxin ingestion.',
+        keywords: 'snake bite copperhead rattlesnake ice jewelry drowning water c spine drug ingestion overdose bsi',
+        criticalWarning: 'SNAKE BITE: DO NOT apply ice! WATER RESCUE: Stabilize C-spine prior to water removal if possible (minimum 4 rescuers recommended).',
+        steps: [
+          {
+            text: 'Poisonous Snake Bite: Remove rings/jewelry, keep calm, safely identify snake type & bite time, immobilize limb in neutral position, DO NOT apply ice.',
+            levels: { EMR: 'IN_SCOPE', EMTB: 'IN_SCOPE', AEMT: 'IN_SCOPE' }
+          },
+          {
+            text: 'Near Drowning: Maintain C-spine stabilization (ideally before water removal, ≥4 rescuers), give 100% O2, remove wet clothing, keep warm, and prepare suction.',
+            levels: { EMR: 'IN_SCOPE', EMTB: 'IN_SCOPE', AEMT: 'IN_SCOPE' }
+          },
+          {
+            text: 'Drug Ingestion: Don full BSI/PPE to protect from toxins and unruly behavior; support airway/O2 and gather substance containers/history.',
+            levels: { EMR: 'IN_SCOPE', EMTB: 'IN_SCOPE', AEMT: 'IN_SCOPE' }
+          }
+        ]
+      },
+      {
+        id: 'peds-stridor',
+        category: 'Pediatric',
+        pageRef: 'HCEMS p. 38 / TN EMS',
+        title: 'Pediatric Respiratory Distress: Stridor (Croup vs. Epiglottitis)',
+        summary: 'Differentiating croup, epiglottitis, and foreign body; strict hands-off airway rule for epiglottitis.',
+        keywords: 'pediatric stridor croup epiglottitis drooling fever barking cough foreign body racemic epi nebulized epinephrine',
+        criticalWarning: 'SUSPECTED EPIGLOTTITIS (>3 yrs, drooling, fever, sudden onset): DO NOT STIMULATE AIRWAY! Avoid suctioning, finger sweeps, or pharynx visualization!',
+        steps: [
+          {
+            text: 'Administer 100% Oxygen as tolerated (blow-by or mask held by parent) and keep child calm in position of comfort.',
+            levels: { EMR: 'IN_SCOPE', EMTB: 'IN_SCOPE', AEMT: 'IN_SCOPE' }
+          },
+          {
+            text: 'Assess underlying cause: Croup (<3 yrs, recent cold, barking cough); Epiglottitis (>3 yrs, drooling, high fever, sudden onset); Foreign Body (asymmetrical breath sounds, sudden choking history).',
+            levels: { EMR: 'IN_SCOPE', EMTB: 'IN_SCOPE', AEMT: 'IN_SCOPE' }
+          },
+          {
+            text: 'Avoid suctioning, finger sweeps, or tongue-blade visualization. Assist respirations with gentle BVM positive-pressure ventilations only if failing.',
+            levels: { EMR: 'IN_SCOPE', EMTB: 'IN_SCOPE', AEMT: 'IN_SCOPE' }
+          },
+          {
+            text: 'Severe Croup w/ Stridor at Rest: Nebulized Epinephrine 1:1,000 (1 mg diluted to 3 mL NS) via nebulizer per TN AEMT / Medical Control guidelines.',
+            levels: { EMR: 'OUT_OF_SCOPE', EMTB: 'OUT_OF_SCOPE', AEMT: 'IN_SCOPE' }
+          }
+        ]
+      },
+      {
+        id: 'peds-seizures-shock',
+        category: 'Pediatric',
+        pageRef: 'HCEMS pp. 37, 39–40 / TN EMS',
+        title: 'Pediatric Seizures, Asthma & Shock',
+        summary: 'Febrile seizure cooling without shivering, pediatric asthma support, and 5 shock etiologies.',
+        keywords: 'pediatric seizure febrile fever shock anaphylactic cardiogenic hypovolemic neurogenic septic asthma',
+        criticalWarning: 'Cool febrile seizing child passively, but DO NOT cause shivering!',
+        steps: [
+          {
+            text: 'Pediatric Seizures: 100% O2, maintain airway, obtain fever/prior seizure history, and cool if febrile WITHOUT causing shivering.',
+            levels: { EMR: 'IN_SCOPE', EMTB: 'IN_SCOPE', AEMT: 'IN_SCOPE' }
+          },
+          {
+            text: 'Pediatric Shock: 100% O2, keep warm, and identify shock type (Anaphylactic, Cardiogenic, Hypovolemic, Neurogenic, or Septic).',
+            levels: { EMR: 'IN_SCOPE', EMTB: 'IN_SCOPE', AEMT: 'IN_SCOPE' }
+          },
+          {
+            text: 'Pediatric Hypovolemic/Septic Shock Fluid Bolus: AEMT establishes IV/IO and infuses 20 mL/kg Normal Saline bolus (reassess after each bolus).',
+            levels: { EMR: 'OUT_OF_SCOPE', EMTB: 'OUT_OF_SCOPE', AEMT: 'IN_SCOPE' }
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 3. MEDICATION DATABASE (WITH WEIGHT-BASED CALCULATION & CERT SCOPE)
+    // =========================================================================
+    const MEDICATIONS = [
+      {
+        name: 'Epinephrine 1:1,000 (1 mg/mL) — Anaphylaxis',
+        class: 'Sympathomimetic / Bronchodilator & Vasopressor',
+        indication: 'Severe allergic reaction / Anaphylaxis (airway swelling, wheezing, hypotension)',
+        route: 'IM (Anterolateral Thigh)',
+        scope: { EMR: 'IN_SCOPE', EMTB: 'IN_SCOPE', AEMT: 'IN_SCOPE' },
+        scopeDetail: 'EMR: Auto-Injector only (0.15 mg <30 kg; 0.3 mg ≥30 kg) if agency-trained/approved. EMT-B: Auto-Injector or Check-and-Inject syringe (0.01 mg/kg, max 0.3 mg) per Medical Director. AEMT: 0.01 mg/kg IM (max 0.3 mg peds / 0.3–0.5 mg adult).',
+        calcDose: (kg) => {
+          if (kg >= 40) return 'Adult: 0.3 mg IM (0.3 mL of 1:1,000) [AEMT up to 0.5 mg]; Auto-Injector 0.3 mg';
+          const exactMg = Math.min(0.3, +(kg * 0.01).toFixed(2));
+          const autoDose = kg < 30 ? '0.15 mg Jr Auto-Injector' : '0.3 mg Adult Auto-Injector';
+          return `Peds (${kg} kg): ${exactMg} mg IM (${exactMg} mL of 1:1,000) | Auto-Injector: ${autoDose}`;
+        },
+        contraindications: 'None in life-threatening anaphylaxis.'
+      },
+      {
+        name: 'Epinephrine 1:10,000 (0.1 mg/mL) — Cardiac Arrest',
+        class: 'Sympathomimetic / Cardiac Arrest Vasopressor',
+        indication: 'Non-traumatic Cardiopulmonary Arrest (V-Fib, Pulseless V-Tach, PEA, Asystole)',
+        route: 'IV / IO Push (every 3–5 minutes)',
+        scope: { EMR: 'OUT_OF_SCOPE', EMTB: 'OUT_OF_SCOPE', AEMT: 'IN_SCOPE' },
+        scopeDetail: 'OUT OF SCOPE for EMR and EMT-B. AEMT Standing Order under TN EMS Cardiac Arrest Guidelines.',
+        calcDose: (kg) => {
+          if (kg >= 40) return 'Adult: 1.0 mg (10 mL of 1:10,000) IV/IO q3–5 min';
+          const exactMg = Math.min(1.0, +(kg * 0.01).toFixed(2));
+          const exactMl = +(exactMg * 10).toFixed(1);
+          return `Peds (${kg} kg): ${exactMg} mg (${exactMl} mL of 1:10,000) IV/IO q3–5 min`;
+        },
+        contraindications: 'None in cardiac arrest.'
+      },
+      {
+        name: 'Oral Glucose (Instant Glucose Gel)',
+        class: 'Carbohydrate / Antihypoglycemic',
+        indication: 'Known or suspected hypoglycemia in conscious/semi-conscious patient with intact airway',
+        route: 'PO / Buccal Mucosa (HCEMS p. 15)',
+        scope: { EMR: 'IN_SCOPE', EMTB: 'IN_SCOPE', AEMT: 'IN_SCOPE' },
+        scopeDetail: 'IN SCOPE for EMR, EMT-B, and AEMT when patient has complete airway control.',
+        calcDose: (kg) => kg >= 40 ? 'Adult: 15–24 g (1 tube) PO / buccal' : `Peds (${kg} kg): 15 g (0.5–1 g/kg) buccal if awake & swallowing`,
+        contraindications: 'Unconscious, absent gag reflex, inability to swallow, or stroke-like symptoms (HCEMS p. 15).'
+      },
+      {
+        name: 'Naloxone (Narcan)',
+        class: 'Opioid Antagonist',
+        indication: 'Suspected opioid overdose with respiratory depression / apnea',
+        route: 'Intranasal (IN) [EMR/EMT/AEMT] | IV/IO/IM [AEMT]',
+        scope: { EMR: 'IN_SCOPE', EMTB: 'IN_SCOPE', AEMT: 'IN_SCOPE' },
+        scopeDetail: 'EMR & EMT-B: Intranasal (IN) atomized spray per TN First Responder Naloxone guidelines. AEMT: IN, IM, IV, or IO.',
+        calcDose: (kg) => {
+          if (kg >= 40) return 'Adult: 2–4 mg IN (1–2 mg per nostril) | AEMT IV/IM: 0.4–2 mg titrated to breathing';
+          const pedsMg = Math.min(2.0, +(kg * 0.1).toFixed(1));
+          return `Peds (${kg} kg): ${pedsMg} mg (0.1 mg/kg, max 2 mg) IN/IV/IM`;
+        },
+        contraindications: 'Hypersensitivity; titrate slowly in chronic opioid users to avoid acute withdrawal/vomiting.'
+      },
+      {
+        name: 'Albuterol Sulfate (2.5 mg / 3 mL)',
+        class: 'Beta-2 Agonist Bronchodilator',
+        indication: 'Bronchospasm / Wheezing in Asthma, COPD, or Allergic Reaction',
+        route: 'Nebulized Inhalation (6–8 LPM O2) or Patient MDI',
+        scope: { EMR: 'ASSIST', EMTB: 'IN_SCOPE', AEMT: 'IN_SCOPE' },
+        scopeDetail: 'EMR: Assist with patient’s own prescribed inhaler. EMT-B & AEMT: Nebulized Albuterol per TN EMS Guidelines.',
+        calcDose: (kg) => kg >= 20 ? '2.5 mg (3 mL) via nebulizer at 6–8 LPM O2' : `Peds (${kg} kg): 1.25–2.5 mg via pediatric nebulizer mask`,
+        contraindications: 'Symptomatic tachycardia (relative); hypersensitivity.'
+      },
+      {
+        name: 'Aspirin (ASA — Chewable)',
+        class: 'Antiplatelet / NSAID',
+        indication: 'Suspected Acute Coronary Syndrome / Symptomatic Chest Pain (HCEMS p. 10)',
+        route: 'PO (Chewed)',
+        scope: { EMR: 'ASSIST', EMTB: 'IN_SCOPE', AEMT: 'IN_SCOPE' },
+        scopeDetail: 'EMR: Assist only if authorized. EMT-B & AEMT: Standing order in adult suspected cardiac chest pain.',
+        calcDose: (kg) => kg >= 40 ? 'Adult: 324 mg (4 x 81 mg chewable tablets) PO' : 'NOT INDICATED in pediatric patients (Reye syndrome risk)',
+        contraindications: 'Aspirin allergy, active GI bleeding, hemorrhagic stroke, pediatric patients.'
+      },
+      {
+        name: 'Nitroglycerin (0.4 mg Sublingual)',
+        class: 'Nitrate / Vasodilator',
+        indication: 'Ischemic chest pain (BP ≥100 mmHg systolic) or Acute Pulmonary Edema (AEMT)',
+        route: 'Sublingual (SL) tablet or spray',
+        scope: { EMR: 'OUT_OF_SCOPE', EMTB: 'ASSIST', AEMT: 'IN_SCOPE' },
+        scopeDetail: 'EMR: Out of scope. EMT-B: Assist patient’s own prescribed Nitro w/ Medical Control. AEMT: Agency stock standing order.',
+        calcDose: (kg) => kg >= 40 ? 'Adult: 0.4 mg SL q5 min (max 3 doses) if SBP ≥100 mmHg' : 'NOT INDICATED in routine pediatric protocols',
+        contraindications: 'SBP <100 mmHg, erectile dysfunction meds (Viagra/Cialis/Levitra) in past 24–48 hrs, head injury.'
+      },
+      {
+        name: 'Dextrose 10% (D10W) / Glucagon',
+        class: 'Antihypoglycemic',
+        indication: 'Symptomatic hypoglycemia (BGL <60 mg/dL) unable to take oral glucose',
+        route: 'IV/IO (D10W) or IM (Glucagon)',
+        scope: { EMR: 'OUT_OF_SCOPE', EMTB: 'OUT_OF_SCOPE', AEMT: 'IN_SCOPE' },
+        scopeDetail: 'OUT OF SCOPE for EMR and EMT-B. AEMT Standing Order under TN EMS Guidelines.',
+        calcDose: (kg) => {
+          if (kg >= 40) return 'Adult: D10W 100–250 mL IV (10–25 g) OR Glucagon 1 mg IM';
+          const d10Ml = Math.min(250, kg * 5);
+          const gluc = kg < 20 ? '0.5 mg IM' : '1.0 mg IM';
+          return `Peds (${kg} kg): D10W ${d10Ml} mL (5 mL/kg) IV/IO OR Glucagon ${gluc}`;
+        },
+        contraindications: 'Intracranial hemorrhage (relative); extravasation risk if IV infiltrated.'
+      },
+      {
+        name: 'Normal Saline (0.9% NaCl) Isotonic Bolus',
+        class: 'Isotonic Crystalloid',
+        indication: 'Hypovolemic/Septic Shock, Burn Resuscitation, DKA/Dehydration',
+        route: 'IV / IO Infusion',
+        scope: { EMR: 'OUT_OF_SCOPE', EMTB: 'OUT_OF_SCOPE', AEMT: 'IN_SCOPE' },
+        scopeDetail: 'OUT OF SCOPE for EMR and EMT-B (HCEMS p. 10: EMT assists arriving ALS with IV setup). AEMT Standing Order.',
+        calcDose: (kg) => {
+          if (kg >= 40) return 'Adult: 500–1,000 mL IV/IO bolus (reassess lung sounds & BP q250–500 mL)';
+          const bolus = kg * 20;
+          return `Peds (${kg} kg): ${bolus} mL (20 mL/kg) IV/IO bolus; reassess after each bolus`;
+        },
+        contraindications: 'Acute cardiogenic pulmonary edema / fluid overload.'
+      }
+    ];
+
+    // =========================================================================
+    // 4. SCOPE OF PRACTICE MATRIX DATA (EMR vs. EMT-B vs. AEMT)
+    // =========================================================================
+    const SCOPE_MATRIX = [
+      {
+        domain: 'Airway & Breathing',
+        skill: 'OPA / NPA & Bag-Valve-Mask (BVM) Ventilation',
+        EMR: { status: 'IN_SCOPE', detail: 'Full standing order with 100% O2' },
+        EMTB: { status: 'IN_SCOPE', detail: 'Full standing order with 100% O2' },
+        AEMT: { status: 'IN_SCOPE', detail: 'Full standing order with 100% O2' }
+      },
+      {
+        domain: 'Airway & Breathing',
+        skill: 'Supraglottic / Dual-Lumen Airway (Combitube / i-gel / King)',
+        EMR: { status: 'IN_SCOPE', detail: 'HCEMS p. 4–5: Apneic, no gag, >4 ft, no caustic/esophageal dz' },
+        EMTB: { status: 'IN_SCOPE', detail: 'HCEMS p. 4–5: Apneic, no gag, >4 ft, no caustic/esophageal dz' },
+        AEMT: { status: 'IN_SCOPE', detail: 'Full standing order (all adult/peds sizes per TN guidelines)' }
+      },
+      {
+        domain: 'Airway & Breathing',
+        skill: 'CPAP (Continuous Positive Airway Pressure)',
+        EMR: { status: 'OUT_OF_SCOPE', detail: 'Not authorized' },
+        EMTB: { status: 'ASSIST', detail: 'Requires specific HCEMS Medical Director endorsement' },
+        AEMT: { status: 'IN_SCOPE', detail: 'Standing order for pulmonary edema / severe COPD' }
+      },
+      {
+        domain: 'Airway & Breathing',
+        skill: 'Waveform Capnography (ETCO2)',
+        EMR: { status: 'OUT_OF_SCOPE', detail: 'Not authorized' },
+        EMTB: { status: 'ASSIST', detail: 'Colorimetric / assist ALS monitoring (HCEMS p. 5)' },
+        AEMT: { status: 'IN_SCOPE', detail: 'Required for supraglottic airway & arrest monitoring' }
+      },
+      {
+        domain: 'Circulation & Access',
+        skill: 'Direct Pressure, Wound Packing & Extremity Tourniquet',
+        EMR: { status: 'IN_SCOPE', detail: 'HCEMS p. 5, 28: Immediate hemorrhage control' },
+        EMTB: { status: 'IN_SCOPE', detail: 'HCEMS p. 5, 28: Immediate hemorrhage control' },
+        AEMT: { status: 'IN_SCOPE', detail: 'Immediate hemorrhage control' }
+      },
+      {
+        domain: 'Circulation & Access',
+        skill: 'Peripheral IV & Intraosseous (IO) Vascular Access',
+        EMR: { status: 'OUT_OF_SCOPE', detail: 'Not authorized' },
+        EMTB: { status: 'ASSIST', detail: 'HCEMS p. 10: Set up bag/tubing & assist ALS crew only' },
+        AEMT: { status: 'IN_SCOPE', detail: 'Peripheral IV & Adult/Pediatric IO initiation' }
+      },
+      {
+        domain: 'Diagnostics',
+        skill: 'Point-of-Care Blood Glucose (Glucometry)',
+        EMR: { status: 'OUT_OF_SCOPE', detail: 'Not authorized' },
+        EMTB: { status: 'IN_SCOPE', detail: 'Authorized under TN EMS scope / HCEMS approval' },
+        AEMT: { status: 'IN_SCOPE', detail: 'Standing order' }
+      },
+      {
+        domain: 'Diagnostics',
+        skill: '12-Lead ECG Acquisition & Transmission',
+        EMR: { status: 'OUT_OF_SCOPE', detail: 'Not authorized' },
+        EMTB: { status: 'ASSIST', detail: 'Acquire/transmit only if trained & approved (no interpretation)' },
+        AEMT: { status: 'IN_SCOPE', detail: 'Acquire & transmit in chest pain / syncope / SOB' }
+      },
+      {
+        domain: 'Medications',
+        skill: 'Epinephrine 1:1,000 IM (Anaphylaxis)',
+        EMR: { status: 'IN_SCOPE', detail: 'Auto-Injector (0.15 / 0.3 mg) if trained & approved' },
+        EMTB: { status: 'IN_SCOPE', detail: 'Auto-Injector or Check-and-Inject (0.01 mg/kg, max 0.3 mg)' },
+        AEMT: { status: 'IN_SCOPE', detail: '0.01 mg/kg IM (max 0.3 mg peds / 0.3–0.5 mg adult)' }
+      },
+      {
+        domain: 'Medications',
+        skill: 'Epinephrine 1:10,000 IV/IO (Cardiac Arrest)',
+        EMR: { status: 'OUT_OF_SCOPE', detail: 'Out of scope' },
+        EMTB: { status: 'OUT_OF_SCOPE', detail: 'Out of scope' },
+        AEMT: { status: 'IN_SCOPE', detail: '1 mg IV/IO q3–5 min (Peds: 0.01 mg/kg IV/IO)' }
+      },
+      {
+        domain: 'Medications',
+        skill: 'Oral Glucose, Intranasal Naloxone & Oxygen',
+        EMR: { status: 'IN_SCOPE', detail: 'Standing order (Oral Glucose w/ intact airway; IN Narcan)' },
+        EMTB: { status: 'IN_SCOPE', detail: 'Standing order' },
+        AEMT: { status: 'IN_SCOPE', detail: 'Standing order (+ IV/IM Narcan & IV D10W/Glucagon)' }
+      },
+      {
+        domain: 'Medications',
+        skill: 'Aspirin (324 mg PO) & Nebulized Albuterol',
+        EMR: { status: 'ASSIST', detail: 'Assist patient’s own prescribed inhaler/meds if authorized' },
+        EMTB: { status: 'IN_SCOPE', detail: 'Standing order under TN EMS Guidelines' },
+        AEMT: { status: 'IN_SCOPE', detail: 'Standing order (+ DuoNeb & standing-order Nitro)' }
+      }
+    ];
+
+    // =========================================================================
+    // 5. HELPER FUNCTIONS FOR BADGES & FILTERING
+    // =========================================================================
+    function getStatusBadgeHTML(status, compact = false) {
+      if (status === 'IN_SCOPE') {
+        return `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg text-[11px] font-extrabold bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30">
+          <span>&#10003;</span> ${compact ? 'IN SCOPE' : 'IN SCOPE (Standing Order)'}
+        </span>`;
+      }
+      if (status === 'ASSIST') {
+        return `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg text-[11px] font-extrabold bg-amber-500/15 text-amber-700 dark:text-amber-400 border border-amber-500/30">
+          <span>&#9888;</span> ${compact ? 'ASSIST / MED CTRL' : 'ASSIST / MEDICAL CONTROL ONLY'}
+        </span>`;
+      }
+      return `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg text-[11px] font-extrabold bg-rose-500/15 text-rose-700 dark:text-rose-400 border border-rose-500/30">
+        <span>&#10005;</span> ${compact ? 'OUT OF SCOPE' : 'OUT OF SCOPE (Requires AEMT/Medic)'}
+      </span>`;
+    }
+
+    function getLevelPillHTML(level, status) {
+      const label = level === 'EMTB' ? 'EMT-B' : level;
+      const colorMap = {
+        IN_SCOPE: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/30',
+        ASSIST: 'bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-500/30',
+        OUT_OF_SCOPE: 'bg-rose-500/15 text-rose-700 dark:text-rose-300 border-rose-500/30 line-through opacity-75'
+      };
+      const iconMap = { IN_SCOPE: '✓', ASSIST: '⚠', OUT_OF_SCOPE: '✕' };
+      return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-extrabold border ${colorMap[status]}">
+        ${iconMap[status]} ${label}
+      </span>`;
+    }
+
+    // =========================================================================
+    // 6. CERTIFICATION LEVEL & NAVIGATION CONTROLS
+    // =========================================================================
+    function setCertLevel(level) {
+      currentCertLevel = level;
+
+      // Update Tab Styling
+      const tabs = ['ALL', 'EMR', 'EMTB', 'AEMT'];
+      tabs.forEach((t) => {
+        const el = document.getElementById(`tab-${t}`);
+        el.className = 'cert-tab py-2 px-2 rounded-lg text-xs sm:text-sm font-extrabold tracking-wide transition text-center ';
+        if (t === level) {
+          if (t === 'ALL') el.className += 'bg-slate-900 text-white dark:bg-white dark:text-slate-950 shadow';
+          if (t === 'EMR') el.className += 'bg-teal-600 text-white shadow';
+          if (t === 'EMTB') el.className += 'bg-blue-600 text-white shadow';
+          if (t === 'AEMT') el.className += 'bg-red-600 text-white shadow';
+        } else {
+          el.className += 'text-slate-600 dark:text-slate-300 hover:bg-slate-300/60 dark:hover:bg-slate-700/60';
+        }
+      });
+
+      // Update Active Level Banner
+      const banner = document.getElementById('activeLevelBanner');
+      if (level === 'ALL') {
+        banner.className = 'flex items-center justify-between sm:justify-end gap-2 px-3 py-1.5 rounded-xl text-xs font-bold border bg-slate-100 dark:bg-slate-800/80 border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200';
+        banner.innerHTML = '<span>Viewing: ALL LEVELS (EMR • EMT-B • AEMT)</span>';
+      } else if (level === 'EMR') {
+        banner.className = 'flex items-center justify-between sm:justify-end gap-2 px-3 py-1.5 rounded-xl text-xs font-bold border bg-teal-500/15 border-teal-500/40 text-teal-700 dark:text-teal-300';
+        banner.innerHTML = '<span>ACTIVE SCOPE: EMR (Emergency Medical Responder)</span>';
+      } else if (level === 'EMTB') {
+        banner.className = 'flex items-center justify-between sm:justify-end gap-2 px-3 py-1.5 rounded-xl text-xs font-bold border bg-blue-500/15 border-blue-500/40 text-blue-700 dark:text-blue-300';
+        banner.innerHTML = '<span>ACTIVE SCOPE: EMT-B (Basic Life Support)</span>';
+      } else if (level === 'AEMT') {
+        banner.className = 'flex items-center justify-between sm:justify-end gap-2 px-3 py-1.5 rounded-xl text-xs font-bold border bg-red-500/15 border-red-500/40 text-red-700 dark:text-red-300';
+        banner.innerHTML = '<span>ACTIVE SCOPE: AEMT (Advanced EMT)</span>';
+      }
+
+      renderProtocols();
+      renderMedications();
+      renderScopeMatrix();
+    }
+
+    function switchView(viewName) {
+      currentView = viewName;
+      ['dashboard', 'meds', 'scope', 'reference'].forEach((v) => {
+        const sec = document.getElementById(`view-${v}`);
+        const nav = document.getElementById(`nav-${v}`);
+        if (v === viewName) {
+          sec.classList.remove('hidden');
+          nav.className = 'nav-pill px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold whitespace-nowrap transition bg-slate-900 text-white dark:bg-red-600 dark:text-white shadow-sm';
+        } else {
+          sec.classList.add('hidden');
+          nav.className = 'nav-pill px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-800';
+        }
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleTheme() {
+      document.documentElement.classList.toggle('dark');
+    }
+
+    // =========================================================================
+    // 7. SEARCH & PROTOCOL RENDERING
+    // =========================================================================
+    function handleSearch(query) {
+      currentSearchQuery = query.trim().toLowerCase();
+      const clearBtn = document.getElementById('clearSearchBtn');
+      const gridSection = document.getElementById('categoryGridSection');
+
+      if (currentSearchQuery.length > 0) {
+        clearBtn.classList.remove('hidden');
+        gridSection.classList.add('hidden');
+        if (currentView !== 'dashboard') {
+          switchView('dashboard');
+        }
+      } else {
+        clearBtn.classList.add('hidden');
+        gridSection.classList.remove('hidden');
+      }
+      renderProtocols();
+    }
+
+    function clearSearch() {
+      const input = document.getElementById('globalSearchInput');
+      input.value = '';
+      handleSearch('');
+    }
+
+    function filterByCategory(cat) {
+      currentCategory = cat;
+      renderCategoryPills();
+      renderProtocols();
+      const listEl = document.getElementById('protocolListContainer');
+      if (listEl) {
+        listEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    }
+
+    function toggleProtocolCard(id) {
+      if (expandedProtocolIds.has(id)) {
+        expandedProtocolIds.delete(id);
+      } else {
+        expandedProtocolIds.add(id);
+      }
+      renderProtocols();
+    }
+
+    function renderCategoryPills() {
+      const categories = ['ALL', 'Cardiac', 'Medical', 'Trauma', 'Environmental', 'Pediatric', 'Assessment'];
+      const container = document.getElementById('categoryFilterPills');
+      container.innerHTML = categories
+        .map((cat) => {
+          const active = currentCategory === cat;
+          const cls = active
+            ? 'bg-red-600 text-white shadow-sm'
+            : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-red-500/50';
+          return `<button onclick="filterByCategory('${cat}')" class="px-3 py-1.5 rounded-xl text-xs font-extrabold whitespace-nowrap transition ${cls}">${cat}</button>`;
+        })
+        .join('');
+    }
+
+    function renderProtocols() {
+      const container = document.getElementById('protocolListContainer');
+      const countLabel = document.getElementById('protocolCountLabel');
+
+      const filtered = PROTOCOLS.filter((p) => {
+        const matchesCat = currentCategory === 'ALL' || p.category === currentCategory;
+        if (!matchesCat) return false;
+        if (!currentSearchQuery) return true;
+
+        const haystack = `${p.title} ${p.category} ${p.summary} ${p.keywords} ${p.criticalWarning} ${p.steps.map((s) => s.text).join(' ')}`.toLowerCase();
+        return haystack.includes(currentSearchQuery);
+      });
+
+      countLabel.textContent = `${filtered.length} protocol${filtered.length === 1 ? '' : 's'}`;
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="p-8 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-center">
+            <p class="font-bold text-base mb-1">No matching protocols found for "${currentSearchQuery}"</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mb-3">Try searching for "epi", "stroke", "combitube", "hypothermia", or check the Meds &amp; Scope tabs.</p>
+            <button onclick="clearSearch(); filterByCategory('ALL');" class="px-4 py-2 rounded-xl bg-red-600 text-white text-xs font-bold">Reset Filters</button>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered
+        .map((p) => {
+          const isExpanded = expandedProtocolIds.has(p.id) || currentSearchQuery.length > 0;
+
+          const stepsHTML = p.steps
+            .map((step, idx) => {
+              let scopeTag = '';
+              let rowStyle = 'bg-slate-50 dark:bg-slate-800/60 border-slate-200/80 dark:border-slate-700/80';
+
+              if (currentCertLevel === 'ALL') {
+                scopeTag = `<div class="flex flex-wrap gap-1 mt-1.5">
+                  ${getLevelPillHTML('EMR', step.levels.EMR)}
+                  ${getLevelPillHTML('EMTB', step.levels.EMTB)}
+                  ${getLevelPillHTML('AEMT', step.levels.AEMT)}
+                </div>`;
+              } else {
+                const st = step.levels[currentCertLevel];
+                scopeTag = `<div class="mt-1.5">${getStatusBadgeHTML(st)}</div>`;
+                if (st === 'OUT_OF_SCOPE') {
+                  rowStyle = 'bg-rose-500/5 dark:bg-rose-950/20 border-rose-500/25 opacity-80';
+                } else if (st === 'ASSIST') {
+                  rowStyle = 'bg-amber-500/5 dark:bg-amber-950/20 border-amber-500/30';
+                } else {
+                  rowStyle = 'bg-emerald-500/5 dark:bg-emerald-950/15 border-emerald-500/30';
+                }
+              }
+
+              return `
+                <div class="p-3 rounded-xl border ${rowStyle} transition">
+                  <div class="flex items-start gap-2.5">
+                    <span class="w-6 h-6 rounded-lg bg-slate-200 dark:bg-slate-700 text-slate-800 dark:text-slate-200 font-black text-xs flex items-center justify-center shrink-0 mt-0.5">
+                      ${idx + 1}
+                    </span>
+                    <div class="flex-1 min-w-0">
+                      <p class="text-sm font-medium leading-snug text-slate-900 dark:text-slate-100">${step.text}</p>
+                      ${step.note ? `<p class="text-xs text-slate-500 dark:text-slate-400 mt-1 italic">${step.note}</p>` : ''}
+                      ${scopeTag}
+                    </div>
+                  </div>
+                </div>
+              `;
+            })
+            .join('');
+
+          return `
+            <article class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+              <button
+                onclick="toggleProtocolCard('${p.id}')"
+                class="w-full p-4 text-left flex items-start justify-between gap-3 hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition"
+              >
+                <div class="min-w-0">
+                  <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                    <span class="px-2 py-0.5 rounded-md text-[11px] font-extrabold uppercase bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+                      ${p.category}
+                    </span>
+                    <span class="text-[11px] font-semibold text-slate-400">${p.pageRef}</span>
+                  </div>
+                  <h3 class="text-base sm:text-lg font-black text-slate-900 dark:text-white leading-snug">${p.title}</h3>
+                  <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">${p.summary}</p>
+                </div>
+                <div class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center shrink-0 mt-1">
+                  <svg class="w-5 h-5 text-slate-500 transition-transform duration-200 ${isExpanded ? 'rotate-180' : ''}" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+                  </svg>
+                </div>
+              </button>
+
+              ${
+                isExpanded
+                  ? `<div class="px-4 pb-4 pt-1 border-t border-slate-100 dark:border-slate-800/80 space-y-3">
+                      <div class="p-3 rounded-xl bg-red-600/10 border border-red-500/30 flex items-start gap-2 text-xs sm:text-sm font-bold text-red-700 dark:text-red-300">
+                        <span class="text-base leading-none">&#9888;</span>
+                        <span>${p.criticalWarning}</span>
+                      </div>
+                      <div class="space-y-2">
+                        ${stepsHTML}
+                      </div>
+                    </div>`
+                  : ''
+              }
+            </article>
+          `;
+        })
+        .join('');
+    }
+
+    // =========================================================================
+    // 8. MEDICATIONS & PEDIATRIC WEIGHT CALCULATOR RENDERING
+    // =========================================================================
+    function getBroselowInfo(kg) {
+      if (kg <= 5) return { zone: 'Grey / Pink Zone (~3–5 kg)', age: 'Newborn – 2 mo', bg: 'bg-pink-500/20 border-pink-500 text-pink-600 dark:text-pink-300' };
+      if (kg <= 7) return { zone: 'Red Zone (~6–7 kg)', age: '3 – 5 mo', bg: 'bg-red-500/20 border-red-500 text-red-600 dark:text-red-300' };
+      if (kg <= 9) return { zone: 'Purple Zone (~8–9 kg)', age: '6 – 9 mo', bg: 'bg-purple-500/20 border-purple-500 text-purple-600 dark:text-purple-300' };
+      if (kg <= 11) return { zone: 'Yellow Zone (~10–11 kg)', age: '1 – 1.5 yr', bg: 'bg-yellow-500/20 border-yellow-500 text-yellow-700 dark:text-yellow-300' };
+      if (kg <= 14) return { zone: 'White Zone (~12–14 kg)', age: '2 – 3 yr', bg: 'bg-slate-200 dark:bg-slate-700 border-slate-400 text-slate-800 dark:text-white' };
+      if (kg <= 18) return { zone: 'Blue Zone (~15–18 kg)', age: '3 – 4 yr', bg: 'bg-blue-500/20 border-blue-500 text-blue-600 dark:text-blue-300' };
+      if (kg <= 23) return { zone: 'Orange Zone (~19–23 kg)', age: '5 – 6 yr', bg: 'bg-orange-500/20 border-orange-500 text-orange-600 dark:text-orange-300' };
+      if (kg <= 36) return { zone: 'Green Zone (~24–36 kg)', age: '7 – 10 yr', bg: 'bg-emerald-500/20 border-emerald-500 text-emerald-600 dark:text-emerald-300' };
+      return { zone: 'Adult / Adolescent (≥40 kg)', age: '≥ 12 yr / Adult', bg: 'bg-slate-800 border-slate-600 text-white' };
+    }
+
+    function updateWeight(val) {
+      selectedWeightKg = parseInt(val, 10);
+      const lbs = Math.round(selectedWeightKg * 2.20462);
+      const broselow = getBroselowInfo(selectedWeightKg);
+
+      const display = document.getElementById('weightDisplayText');
+      if (selectedWeightKg >= 80) {
+        display.textContent = `Adult (80+ kg / 176+ lbs) — ${broselow.age}`;
+      } else {
+        display.textContent = `${selectedWeightKg} kg (${lbs} lbs) — ${broselow.age}`;
+      }
+
+      const badge = document.getElementById('broselowBadge');
+      badge.className = `px-3.5 py-2 rounded-xl font-black text-xs sm:text-sm border shadow-sm text-center ${broselow.bg}`;
+      badge.textContent = broselow.zone;
+
+      renderMedications();
+    }
+
+    function setPresetWeight(kg) {
+      const slider = document.getElementById('weightSlider');
+      slider.value = kg;
+      updateWeight(kg);
+    }
+
+    function renderMedications() {
+      const kg = selectedWeightKg;
+      const isAdult = kg >= 40;
+
+      // 1. Update Epinephrine Spotlight Card
+      const epiTag = document.getElementById('epiPatientTag');
+      epiTag.textContent = isAdult ? 'Patient: ADULT (≥40 kg)' : `Patient: PEDIATRIC (${kg} kg)`;
+
+      const imMg = isAdult ? 0.3 : Math.min(0.3, +(kg * 0.01).toFixed(2));
+      const ivMg = isAdult ? 1.0 : Math.min(1.0, +(kg * 0.01).toFixed(2));
+      const ivMl = +(ivMg * 10).toFixed(1);
+      const autoText = kg < 30 ? '0.15 mg (Junior Auto-Injector)' : '0.3 mg (Adult Auto-Injector)';
+
+      const epiCards = [
+        {
+          level: 'EMR',
+          title: 'EMR (First Responder)',
+          badge: getStatusBadgeHTML('IN_SCOPE', true),
+          highlight: currentCertLevel === 'EMR',
+          body: `
+            <p class="text-xs text-slate-300 mt-1.5"><strong>Anaphylaxis Auto-Injector ONLY</strong> (with HCEMS Medical Director approval &amp; training):</p>
+            <div class="mt-2 p-2.5 rounded-xl bg-white/10 font-black text-sm text-amber-300">${autoText} IM</div>
+            <p class="text-[11px] text-rose-300 mt-2 font-bold">&#10005; Vial draw-up, Nebulized Epi, &amp; IV/IO Cardiac Epi are OUT OF SCOPE.</p>
+          `
+        },
+        {
+          level: 'EMTB',
+          title: 'EMT-B (Basic)',
+          badge: getStatusBadgeHTML('IN_SCOPE', true),
+          highlight: currentCertLevel === 'EMTB',
+          body: `
+            <p class="text-xs text-slate-300 mt-1.5"><strong>Anaphylaxis (1:1,000 IM)</strong> via Auto-Injector OR Check-and-Inject syringe:</p>
+            <div class="mt-2 p-2.5 rounded-xl bg-white/10 font-black text-sm text-sky-300">
+              ${isAdult ? '0.3 mg IM (0.3 mL)' : `${imMg} mg IM (${imMg} mL)`} <span class="text-xs font-normal text-slate-300">or ${autoText}</span>
+            </div>
+            <p class="text-[11px] text-rose-300 mt-2 font-bold">&#10005; IV/IO Cardiac Arrest Epi &amp; Nebulized Croup Epi are OUT OF SCOPE.</p>
+          `
+        },
+        {
+          level: 'AEMT',
+          title: 'AEMT (Advanced)',
+          badge: getStatusBadgeHTML('IN_SCOPE', true),
+          highlight: currentCertLevel === 'AEMT',
+          body: `
+            <ul class="text-xs text-slate-200 mt-1.5 space-y-1.5">
+              <li><strong>Anaphylaxis (1:1,000 IM):</strong> <span class="text-emerald-300 font-black">${isAdult ? '0.3–0.5 mg IM' : `${imMg} mg (${imMg} mL) IM`}</span></li>
+              <li><strong>Cardiac Arrest (1:10,000 IV/IO):</strong> <span class="text-emerald-300 font-black">${isAdult ? '1.0 mg (10 mL)' : `${ivMg} mg (${ivMl} mL)`} q3–5m</span></li>
+              <li><strong>Severe Croup Stridor (Nebulized 1:1,000):</strong> <span class="text-emerald-300 font-black">1 mg in 3 mL NS</span></li>
+            </ul>
+          `
+        }
+      ];
+
+      document.getElementById('epiScopeBreakdown').innerHTML = epiCards
+        .map((c) => {
+          const ring = c.highlight ? 'ring-2 ring-amber-400 bg-white/10' : 'bg-white/5 border border-white/10';
+          return `
+            <div class="p-3.5 rounded-xl ${ring}">
+              <div class="flex items-center justify-between gap-1">
+                <span class="font-black text-sm">${c.title}</span>
+                ${c.badge}
+              </div>
+              ${c.body}
+            </div>
+          `;
+        })
+        .join('');
+
+      // 2. Render Full Medications Grid
+      const medContainer = document.getElementById('medicationsListContainer');
+      medContainer.innerHTML = MEDICATIONS.map((med) => {
+        const doseString = med.calcDose(kg);
+
+        let scopeHeader = '';
+        let cardBorder = 'border-slate-200 dark:border-slate-800';
+        if (currentCertLevel === 'ALL') {
+          scopeHeader = `<div class="flex flex-wrap gap-1 mt-2">
+            ${getLevelPillHTML('EMR', med.scope.EMR)}
+            ${getLevelPillHTML('EMTB', med.scope.EMTB)}
+            ${getLevelPillHTML('AEMT', med.scope.AEMT)}
+          </div>`;
+        } else {
+          const st = med.scope[currentCertLevel];
+          scopeHeader = `<div class="mt-2">${getStatusBadgeHTML(st)}</div>`;
+          if (st === 'OUT_OF_SCOPE') cardBorder = 'border-rose-500/40 opacity-75';
+          if (st === 'IN_SCOPE') cardBorder = 'border-emerald-500/40';
+        }
+
+        return `
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border ${cardBorder} shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <span class="text-[11px] font-bold uppercase text-slate-400">${med.class}</span>
+                  <h4 class="text-base font-black text-slate-900 dark:text-white leading-snug">${med.name}</h4>
+                </div>
+              </div>
+              ${scopeHeader}
+
+              <div class="mt-3 p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700">
+                <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400 block">Calculated Dose (${isAdult ? 'Adult' : kg + ' kg'})</span>
+                <span class="text-sm font-black text-red-600 dark:text-red-400">${doseString}</span>
+              </div>
+
+              <div class="mt-2.5 space-y-1 text-xs text-slate-600 dark:text-slate-300">
+                <p><strong>Indication:</strong> ${med.indication}</p>
+                <p><strong>Route:</strong> ${med.route}</p>
+                <p><strong>Scope Rules:</strong> ${med.scopeDetail}</p>
+              </div>
+            </div>
+            <p class="mt-2.5 pt-2 border-t border-slate-100 dark:border-slate-800 text-[11px] font-semibold text-rose-600 dark:text-rose-400">
+              Contraindications: ${med.contraindications}
+            </p>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 9. SCOPE MATRIX RENDERING
+    // =========================================================================
+    function filterScopeDomain(dom) {
+      currentScopeDomain = dom;
+      renderScopeMatrix();
+    }
+
+    function renderScopeMatrix() {
+      const domains = ['ALL', 'Airway & Breathing', 'Circulation & Access', 'Diagnostics', 'Medications'];
+      document.getElementById('scopeDomainPills').innerHTML = domains
+        .map((d) => {
+          const active = currentScopeDomain === d;
+          const cls = active
+            ? 'bg-blue-600 text-white shadow-sm'
+            : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700';
+          return `<button onclick="filterScopeDomain('${d}')" class="px-3 py-1.5 rounded-xl text-xs font-extrabold whitespace-nowrap transition ${cls}">${d}</button>`;
+        })
+        .join('');
+
+      const rows = SCOPE_MATRIX.filter((r) => currentScopeDomain === 'ALL' || r.domain === currentScopeDomain);
+
+      document.getElementById('scopeMatrixContainer').innerHTML = rows
+        .map((row) => {
+          const levels = ['EMR', 'EMTB', 'AEMT'];
+          const colsHTML = levels
+            .map((lvl) => {
+              const info = row[lvl];
+              const label = lvl === 'EMTB' ? 'EMT-B' : lvl;
+              const isHighlighted = currentCertLevel === lvl;
+              const highlightCls = isHighlighted
+                ? 'ring-2 ring-blue-500 bg-blue-500/5 dark:bg-blue-950/30'
+                : 'bg-slate-50 dark:bg-slate-800/60';
+
+              return `
+                <div class="p-2.5 rounded-xl border border-slate-200/80 dark:border-slate-700/80 ${highlightCls}">
+                  <div class="flex items-center justify-between gap-1 mb-1">
+                    <span class="text-xs font-black">${label}</span>
+                    ${getStatusBadgeHTML(info.status, true)}
+                  </div>
+                  <p class="text-xs text-slate-600 dark:text-slate-300 leading-snug">${info.detail}</p>
+                </div>
+              `;
+            })
+            .join('');
+
+          return `
+            <div class="p-3.5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/80">
+              <div class="flex flex-wrap items-center justify-between gap-1 mb-2.5">
+                <h4 class="font-black text-sm sm:text-base text-slate-900 dark:text-white">${row.skill}</h4>
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">${row.domain}</span>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-2">
+                ${colsHTML}
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    // =========================================================================
+    // 10. INITIALIZATION
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      setCertLevel('ALL');
+      switchView('dashboard');
+      renderCategoryPills();
+      updateWeight(20);
+      renderScopeMatrix();
+    });
+  </script>
+</body>
+</html>
